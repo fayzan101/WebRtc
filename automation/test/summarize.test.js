@@ -2,10 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   aggregateRun,
+  aggregateTrialsMeanStdev,
   formatMarkdownTables,
+  formatMeanStdev,
+  mean,
   rowsToCsv,
   sanityWarnings,
   steadySamples,
+  stdev,
   summarizeRuns,
   trialFromFileName,
 } from '../src/summarize.js';
@@ -119,5 +123,22 @@ describe('summarize', () => {
       runDoc({ mode: 'sfu', n: 6, uplink: 44_000 }),
     ]);
     assert.deepEqual(sanityWarnings(good), []);
+  });
+
+  it('stdev / formatMeanStdev / aggregateTrialsMeanStdev', () => {
+    assert.equal(mean([10, 20, 30]), 20);
+    assert.ok(Math.abs(stdev([10, 20, 30]) - 10) < 1e-9);
+    assert.match(formatMeanStdev([10, 20, 30], 1), /20\.0 ± 10\.0/);
+
+    const trials = [
+      { mode: 'mesh', n: 4, rttInjectMs: 20, trial: '001', uplinkKbpsMean: 120, downlinkKbpsMean: 110, rttMsMean: 20, jitterMsMean: 3, lossMean: 0.002, cpuClientMean: 40, joinTimeMs: 1600 },
+      { mode: 'mesh', n: 4, rttInjectMs: 20, trial: '002', uplinkKbpsMean: 122, downlinkKbpsMean: 112, rttMsMean: 21, jitterMsMean: 3.2, lossMean: 0.0022, cpuClientMean: 42, joinTimeMs: 1650 },
+      { mode: 'mesh', n: 4, rttInjectMs: 20, trial: '003', uplinkKbpsMean: 121, downlinkKbpsMean: 111, rttMsMean: 19.5, jitterMsMean: 3.1, lossMean: 0.0018, cpuClientMean: 41, joinTimeMs: 1620 },
+    ];
+    const agg = aggregateTrialsMeanStdev(trials);
+    assert.equal(agg.length, 1);
+    assert.equal(agg[0].trialCount, 3);
+    assert.match(agg[0].rttMsMean.formatted, /±/);
+    assert.match(agg[0].uplinkKbpsMean.formatted, /±/);
   });
 });

@@ -52,9 +52,9 @@ export function MeshTopology({
   }
 
   return (
-    <section id="topology-card" className="glass-panel topology-panel card-enter card-delay-4">
+    <section id="topology-card" className="topology-panel">
       <div className="panel-header topology-header">
-        <h2>Full-mesh topology</h2>
+        <h2>Mesh topology</h2>
         <span className="count-badge" id="topology-link-count">
           {links} link{links === 1 ? '' : 's'}
         </span>

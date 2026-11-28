@@ -28,6 +28,86 @@ export function mean(values) {
 }
 
 /**
+ * Sample standard deviation (n−1). Returns 0 when fewer than 2 values.
+ * @param {number[]} values
+ */
+export function stdev(values) {
+  if (values.length < 2) return 0;
+  const m = mean(values);
+  const sumSq = values.reduce((acc, v) => acc + (v - m) ** 2, 0);
+  return Math.sqrt(sumSq / (values.length - 1));
+}
+
+/**
+ * Format mean ± spread for report tables.
+ * @param {number[]} values
+ * @param {number} [digits]
+ */
+export function formatMeanStdev(values, digits = 2) {
+  if (!values.length) return '—';
+  const m = mean(values);
+  const s = stdev(values);
+  return `${m.toFixed(digits)} ± ${s.toFixed(digits)}`;
+}
+
+/**
+ * Group trial rows by (mode, n, conditionKey) and compute mean ± stdev per metric.
+ * @param {object[]} rows
+ * @param {object} opts
+ * @param {string} [opts.conditionKey] field that encodes the network condition (e.g. rttInjectMs)
+ * @param {string[]} [opts.metrics]
+ */
+export function aggregateTrialsMeanStdev(rows, opts = {}) {
+  const conditionKey = opts.conditionKey ?? 'rttInjectMs';
+  const metrics = opts.metrics ?? [
+    'uplinkKbpsMean',
+    'downlinkKbpsMean',
+    'rttMsMean',
+    'jitterMsMean',
+    'lossMean',
+    'cpuClientMean',
+    'joinTimeMs',
+  ];
+
+  /** @type {Map<string, object[]>} */
+  const groups = new Map();
+  for (const r of rows) {
+    const key = `${r.mode}|${r.n}|${r[conditionKey]}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  }
+
+  /** @type {object[]} */
+  const out = [];
+  for (const [, trials] of groups) {
+    const first = trials[0];
+    /** @type {Record<string, unknown>} */
+    const row = {
+      mode: first.mode,
+      n: first.n,
+      [conditionKey]: first[conditionKey],
+      trialCount: trials.length,
+    };
+    for (const metric of metrics) {
+      const vals = trials.map((t) => Number(t[metric])).filter((v) => Number.isFinite(v));
+      row[metric] = {
+        mean: vals.length ? mean(vals) : NaN,
+        stdev: vals.length >= 2 ? stdev(vals) : 0,
+        values: vals,
+        formatted: formatMeanStdev(vals, metric === 'lossMean' ? 4 : metric === 'joinTimeMs' ? 0 : 2),
+      };
+    }
+    out.push(row);
+  }
+
+  return out.sort((a, b) => {
+    if (a.mode !== b.mode) return String(a.mode).localeCompare(String(b.mode));
+    if (a.n !== b.n) return a.n - b.n;
+    return Number(a[conditionKey]) - Number(b[conditionKey]);
+  });
+}
+
+/**
  * @param {Array<{ ts: number }>} samples
  * @param {number} [skipMs]
  */

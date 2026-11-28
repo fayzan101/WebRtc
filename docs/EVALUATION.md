@@ -108,6 +108,16 @@ results/
 mode,n,uplinkCap,trial,uplinkKbpsMean,downlinkKbpsMean,rttMsMean,jitterMsMean,lossMean,cpuClientMean,cpuSfuMean,joinTimeMs
 ```
 
+## Network-condition CSV (Experimental Evaluation)
+
+```text
+mode,n,rttInjectMs,trial,uplinkKbpsMean,downlinkKbpsMean,rttMsMean,jitterMsMean,lossMean,cpuClientMean,cpuSfuMean,joinTimeMs
+```
+
+Fixture: `dashboard/client/public/fixtures/summary/network-rtt.csv` (3 RTT × 3 trials × mesh/sfu).
+
+Aggregate with `aggregateTrialsMeanStdev` → report **mean ± sample stdev** per metric.
+
 ## Plot Checklist (Report)
 
 1. Uplink bitrate vs N (mesh vs SFU) — uncapped

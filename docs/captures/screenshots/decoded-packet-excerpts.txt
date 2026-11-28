@@ -1,0 +1,61 @@
+=== 01 mesh websocket (tcpdump decode) ===
+23:23:26.882486 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [S], seq 368201579, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 1523349537 ecr 0,sackOK,eol], length 0
+23:23:26.882578 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [S.], seq 7916198, ack 368201580, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 4227698808 ecr 1523349537,sackOK,eol], length 0
+23:23:26.882597 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 1, win 6380, options [nop,nop,TS val 1523349537 ecr 4227698808], length 0
+23:23:26.882613 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 1, win 6380, options [nop,nop,TS val 4227698808 ecr 1523349537], length 0
+23:23:26.884330 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [P.], seq 1:226, ack 1, win 6380, options [nop,nop,TS val 1523349539 ecr 4227698808], length 225
+23:23:26.884365 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 226, win 6377, options [nop,nop,TS val 4227698810 ecr 1523349539], length 0
+23:23:26.885327 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [P.], seq 1:130, ack 226, win 6377, options [nop,nop,TS val 4227698811 ecr 1523349539], length 129
+23:23:26.885350 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 130, win 6378, options [nop,nop,TS val 1523349540 ecr 4227698811], length 0
+23:23:26.888670 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [P.], seq 226:293, ack 130, win 6378, options [nop,nop,TS val 1523349543 ecr 4227698811], length 67
+23:23:26.888702 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 293, win 6376, options [nop,nop,TS val 4227698814 ecr 1523349543], length 0
+23:23:26.889685 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [P.], seq 130:219, ack 293, win 6376, options [nop,nop,TS val 4227698815 ecr 1523349543], length 89
+23:23:26.889704 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 219, win 6377, options [nop,nop,TS val 1523349544 ecr 4227698815], length 0
+23:23:27.190729 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [P.], seq 293:382, ack 219, win 6377, options [nop,nop,TS val 1523349845 ecr 4227698815], length 89
+23:23:27.190788 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 382, win 6375, options [nop,nop,TS val 4227699116 ecr 1523349845], length 0
+23:23:27.191127 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [P.], seq 219:338, ack 382, win 6375, options [nop,nop,TS val 4227699117 ecr 1523349845], length 119
+23:23:27.191156 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 338, win 6376, options [nop,nop,TS val 1523349846 ecr 4227699117], length 0
+23:23:27.492737 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [P.], seq 382:388, ack 338, win 6376, options [nop,nop,TS val 1523350147 ecr 4227699117], length 6
+23:23:27.492806 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 388, win 6375, options [nop,nop,TS val 4227699418 ecr 1523350147], length 0
+23:23:27.493202 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [P.], seq 338:340, ack 388, win 6375, options [nop,nop,TS val 4227699419 ecr 1523350147], length 2
+23:23:27.493236 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 340, win 6376, options [nop,nop,TS val 1523350148 ecr 4227699419], length 0
+23:23:27.493399 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [F.], seq 340, ack 388, win 6375, options [nop,nop,TS val 4227699419 ecr 1523350148], length 0
+23:23:27.493436 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [.], ack 341, win 6376, options [nop,nop,TS val 1523350148 ecr 4227699419], length 0
+23:23:27.495308 IP 127.0.0.1.52544 > 127.0.0.1.3000: Flags [F.], seq 388, ack 341, win 6376, options [nop,nop,TS val 1523350150 ecr 4227699419], length 0
+23:23:27.495371 IP 127.0.0.1.3000 > 127.0.0.1.52544: Flags [.], ack 389, win 6375, options [nop,nop,TS val 4227699421 ecr 1523350150], length 0
+23:23:31.432957 IP 127.0.0.1.52549 > 127.0.0.1.3000: Flags [S], seq 623727742, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 295228462 ecr 0,sackOK,eol], length 0
+
+=== ASCII (Upgrade + joined) ===
+Z.x#...xGET /ws HTTP/1.1
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Key: tyCDLyvu5sj5oEYGvYkxOg==
+Connection: Upgrade
+Upgrade: websocket
+Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
+...{Z.x#HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: bUSYXGpa1JUHs+2vTwup13X8fDk=
+....Z.x'.W{"type":"joined","roomId":"project23","from":"server","to":"p1","payload":{"peers":[]}}
+
+=== 02 sfu token ===
+23:29:30.418329 IP 127.0.0.1.52968 > 127.0.0.1.3001: Flags [S], seq 1596468103, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 2259336695 ecr 0,sackOK,eol], length 0
+......*.POST /token HTTP/1.1
+{"roomName":"project23","identity":"p1"}
+..*.....HTTP/1.1 200 OK
+{"token":"eyJhbGciOiJIUzI1NiJ9.eyJ2aWRlbyI6eyJyb29tSm9pbiI6dHJ1ZSwicm9vbSI6InByb2plY3QyMyIsImNhblB1Ymxpc2giOnRydWUsImNhblN1YnNjcmliZSI6dHJ1ZSwiY2FuUHVibGlzaERhdGEiOnRydWV9LCJpc3MiOiJkZXZrZXkiLCJleHAiOjE3OTUzNzkzNzAsIm5iZiI6MTc5NTM3MjE3MCwic3ViIjoicDEifQ.Ho9uVp9YxosUAyk0Nk9VyHVqfaiTa_cp6NO0JMQ_BHg","url":"ws://127.0.0.1:7880","roomName":"project23","identity":"p1"}
+23:29:30.439896 IP 127.0.0.1.52969 > 127.0.0.1.3001: Flags [S], seq 750813234, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 3382162354 ecr 0,sackOK,eol], length 0
+...J....HTTP/1.1 200 OK
+23:29:32.392982 IP 127.0.0.1.52971 > 127.0.0.1.3001: Flags [S], seq 1125674227, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 1954025987 ecr 0,sackOK,eol], length 0
+.k*.tx..HTTP/1.1 200 OK
+23:29:42.415232 IP 127.0.0.1.52976 > 127.0.0.1.3001: Flags [S], seq 1484837845, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 3001040542 ecr 0,sackOK,eol], length 0
+.0._..>.HTTP/1.1 200 OK
+23:29:52.438068 IP 127.0.0.1.52985 > 127.0.0.1.3001: Flags [S], seq 274223810, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 475551029 ecr 0,sackOK,eol], length 0
+!....XU5HTTP/1.1 200 OK
+23:30:02.461201 IP 127.0.0.1.52998 > 127.0.0.1.3001: Flags [S], seq 4176399700, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 2789017947 ecr 0,sackOK,eol], length 0
+.....=	[HTTP/1.1 200 OK
+23:30:12.484647 IP 127.0.0.1.53019 > 127.0.0.1.3001: Flags [S], seq 759845297, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 1009291145 ecr 0,sackOK,eol], length 0
+..l.<(..HTTP/1.1 200 OK
+23:30:22.507839 IP 127.0.0.1.53032 > 127.0.0.1.3001: Flags [S], seq 2092517114, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 324402213 ecr 0,sackOK,eol], length 0
+.B...U.%HTTP/1.1 200 OK
+23:30:32.534459 IP 127.0.0.1.53044 > 127.0.0.1.3001: Flags [S], seq 3634590130, win 65535, options [mss 16344,nop,wscale 6,nop,nop,TS val 1415788615 ecr 0,sackOK,eol], length 0

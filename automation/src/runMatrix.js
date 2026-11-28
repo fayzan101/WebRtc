@@ -11,6 +11,11 @@ const repoRoot = path.resolve(__dirname, '../..');
 
 dotenv.config({ path: path.join(repoRoot, '.env') });
 
+function resolveOutDir(outDir) {
+  if (!outDir) return path.join(repoRoot, 'results');
+  return path.isAbsolute(outDir) ? outDir : path.resolve(repoRoot, outDir);
+}
+
 const DEFAULT_MODES = ['mesh', 'sfu'];
 const DEFAULT_NS = [2, 3, 4, 5, 6];
 
@@ -83,6 +88,15 @@ export function parseMatrixArgs(argv) {
   if (!/^p\d+$/.test(cappedPeer)) {
     throw new Error(`--capped-peer must look like p1 (got ${cappedPeer})`);
   }
+  const videoFlag = flags.video;
+  const video =
+    videoFlag === true || videoFlag === '1' || videoFlag === 'true'
+      ? 1
+      : videoFlag === false || videoFlag === '0' || videoFlag === 'false'
+        ? 0
+        : cap === 'uncapped'
+          ? 0
+          : 1;
 
   return {
     help: false,
@@ -102,6 +116,7 @@ export function parseMatrixArgs(argv) {
     baseUrlSfu,
     tcIface,
     cappedPeer,
+    video,
   };
 }
 
@@ -124,11 +139,12 @@ Options:
   --base-url-sfu <url>   Override SFU client origin
   --tc-iface <iface>     Linux/WSL iface for tc-uplink.sh (optional)
   --capped-peer <id>     Peer id treated as capped (default p1)
+  --video | --video 0|1  Low-res video (default on for capped runs)
   --dry-run              Print planned grid only
   --headed               Show browsers
   --help                 Show help
 
-Note: --cap 1Mbps|5Mbps alone labels results; pass --tc-iface on Linux/WSL to shape uplink.
+Note: Without --tc-iface, capped runs use app-layer RTCRtpSender maxBitrate on --capped-peer.
 `;
 }
 
@@ -199,7 +215,8 @@ export async function executeMatrix(options, deps = {}) {
     return { plan, results: [], ok: 0, failed: 0, dryRun: true };
   }
 
-  mkdirSync(path.join(options.outDir, 'summary'), { recursive: true });
+  const outDir = resolveOutDir(options.outDir);
+  mkdirSync(path.join(outDir, 'summary'), { recursive: true });
 
   for (let i = 0; i < plan.length; i += 1) {
     const step = plan[i];
@@ -215,7 +232,7 @@ export async function executeMatrix(options, deps = {}) {
       n: step.n,
       durationSec: options.durationSec,
       cap: options.cap,
-      outDir: options.outDir,
+      outDir,
       roomId: step.roomId,
       sampleIntervalMs: options.sampleIntervalMs,
       joinTimeoutMs: options.joinTimeoutMs,
@@ -225,6 +242,7 @@ export async function executeMatrix(options, deps = {}) {
       headless: options.headless,
       tcIface: options.tcIface,
       cappedPeer: options.cappedPeer,
+      video: options.video ? 1 : 0,
       help: false,
     };
 

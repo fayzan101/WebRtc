@@ -44,6 +44,13 @@ declare global {
     __waitUntilConnected?: (nMinus1: number) => Promise<void>;
     __getJoinTimeMs?: () => number | null;
     __leave?: () => Promise<void>;
+    __webrtcGetPeerConnections?: () => RTCPeerConnection[];
+    __applyUplinkCapBps?: (totalBps: number) => Promise<{
+      applied: boolean;
+      senderCount: number;
+      updated: number;
+      perSenderBps: number;
+    }>;
   }
 }
 

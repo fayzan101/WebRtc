@@ -21,7 +21,8 @@ export function buildChromeArgs(audioFile) {
 }
 
 /**
- * Launch N separate Chromium instances and wait until each is connected.
+ * Launch N separate Chromium instances, then wait until each sees N−1 remotes.
+ * Peers are started first (no per-peer wait) so they can discover each other.
  *
  * @param {object} opts
  * @param {number} opts.n
@@ -31,6 +32,7 @@ export function buildChromeArgs(audioFile) {
  * @param {number} opts.joinTimeoutMs
  * @param {boolean} [opts.headless]
  * @param {string} [opts.audioFile]
+ * @param {0|1} [opts.video] enable low-res video (needed for 1Mbps caps to stress mesh)
  * @param {import('puppeteer').PuppeteerNode} [opts.puppeteer]
  */
 export async function launchParticipants(opts) {
@@ -42,6 +44,7 @@ export async function launchParticipants(opts) {
     joinTimeoutMs,
     headless = true,
     audioFile,
+    video = 0,
     puppeteer: puppeteerInjected,
   } = opts;
 
@@ -52,35 +55,22 @@ export async function launchParticipants(opts) {
   const pages = [];
 
   try {
+    // Phase A: open every participant so signaling/ICE can proceed in parallel.
     for (const peerId of peerIds) {
       const browser = await puppeteer.launch({
         headless,
         args,
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
       });
       browsers.push(browser);
 
       const page = await browser.newPage();
-      const url = participantUrl({ baseUrl, roomId, peerId, video: 0 });
+      const url = participantUrl({ baseUrl, roomId, peerId, video: video ? 1 : 0 });
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: joinTimeoutMs });
 
       await page.waitForFunction(
-        () => window.__webrtcReady === true && typeof window.__waitUntilConnected === 'function',
+        () => typeof window.__waitUntilConnected === 'function',
         { timeout: joinTimeoutMs },
-      );
-
-      await page.evaluate(
-        async (nMinus1, timeoutMs) => {
-          const wait = window.__waitUntilConnected;
-          if (!wait) throw new Error('__waitUntilConnected missing');
-          await Promise.race([
-            wait(nMinus1),
-            new Promise((_, reject) => {
-              setTimeout(() => reject(new Error(`__waitUntilConnected(${nMinus1}) timed out`)), timeoutMs);
-            }),
-          ]);
-        },
-        n - 1,
-        joinTimeoutMs,
       );
 
       const proc = browser.process();
@@ -94,6 +84,30 @@ export async function launchParticipants(opts) {
         mode,
       });
     }
+
+    // Phase B: wait for full mesh/SFU connectivity on every page.
+    await Promise.all(
+      pages.map(({ page, peerId }) =>
+        page.evaluate(
+          async (nMinus1, timeoutMs, id) => {
+            const wait = window.__waitUntilConnected;
+            if (!wait) throw new Error(`__waitUntilConnected missing on ${id}`);
+            await Promise.race([
+              wait(nMinus1),
+              new Promise((_, reject) => {
+                setTimeout(
+                  () => reject(new Error(`__waitUntilConnected(${nMinus1}) timed out on ${id}`)),
+                  timeoutMs,
+                );
+              }),
+            ]);
+          },
+          n - 1,
+          joinTimeoutMs,
+          peerId,
+        ),
+      ),
+    );
 
     const chromiumVersion = await pages[0].page.browser().version();
     return { browsers, pages, peerIds, chromiumVersion };

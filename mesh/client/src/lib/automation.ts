@@ -24,6 +24,8 @@ export type AutomationGetters = {
   getJoinTimeMs: () => number | null;
   waitUntilConnected: WaitUntilConnectedFn;
   leave: () => Promise<void>;
+  /** Outbound PeerConnections for app-layer uplink caps. */
+  getPeerConnections?: () => RTCPeerConnection[];
 };
 
 const READY_KEY = '__webrtcReady';
@@ -57,6 +59,29 @@ export function installAutomationApi(getters: AutomationGetters) {
   window.__getJoinTimeMs = () => getters.getJoinTimeMs();
   window.__waitUntilConnected = (n) => getters.waitUntilConnected(n);
   window.__leave = () => getters.leave();
+  window.__webrtcGetPeerConnections = () => getters.getPeerConnections?.() ?? [];
+  window.__applyUplinkCapBps = async (totalBps: number) => {
+    const pcs = getters.getPeerConnections?.() ?? [];
+    const senders: RTCRtpSender[] = [];
+    for (const pc of pcs) {
+      for (const s of pc.getSenders()) {
+        if (s.track) senders.push(s);
+      }
+    }
+    if (!senders.length) {
+      return { applied: false, senderCount: 0, updated: 0, perSenderBps: 0 };
+    }
+    const per = Math.max(8_000, Math.floor(totalBps / senders.length));
+    let updated = 0;
+    for (const sender of senders) {
+      const params = sender.getParameters();
+      if (!params.encodings?.length) params.encodings = [{}];
+      for (const enc of params.encodings) enc.maxBitrate = per;
+      await sender.setParameters(params);
+      updated += 1;
+    }
+    return { applied: true, senderCount: senders.length, updated, perSenderBps: per };
+  };
 }
 
 export function uninstallAutomationApi() {
@@ -66,6 +91,8 @@ export function uninstallAutomationApi() {
   delete window.__getJoinTimeMs;
   delete window.__waitUntilConnected;
   delete window.__leave;
+  delete window.__webrtcGetPeerConnections;
+  delete window.__applyUplinkCapBps;
 }
 
 export function formatBitrate(bps: number): string {

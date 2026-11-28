@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "runId": "S2-1M",
+  "mode": "sfu",
+  "n": 2,
+  "uplinkCap": "1Mbps",
+  "cappedPeerId": "p1",
+  "media": "audio",
+  "durationSec": 25,
+  "sampleIntervalMs": 2000,
+  "startedAt": "2026-11-23T16:08:28.611Z",
+  "endedAt": "2026-11-23T16:09:01.085Z",
+  "joinTimeMs": 436.6000000089407,
+  "host": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpuModel": "Apple M2",
+    "singleLaptop": true
+  },
+  "versions": {
+    "node": "v20.18.1",
+    "chromium": "Chrome/158.0.8127.36",
+    "livekitServer": "",
+    "livekitClient": ""
+  },
+  "participants": [
+    {
+      "peerId": "p1",
+      "role": "capped",
+      "samples": [
+        {
+          "ts": 1795450116101,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 10.125,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450118122,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450120143,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450122165,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450124187,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450126210,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450128233,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450130255,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450132277,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450134301,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450136322,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450138343,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450140364,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 3.5000000000000004,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        }
+      ]
+    },
+    {
+      "peerId": "p2",
+      "role": "uncapped",
+      "samples": [
+        {
+          "ts": 1795450116101,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 11.714285714285715,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450118122,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450120143,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450122165,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450124187,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450126210,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450128233,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450130255,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 1,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450132277,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450134301,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450136322,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450138343,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 0.5,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        },
+        {
+          "ts": 1795450140364,
+          "remoteCount": 1,
+          "uplinkBitrateBps": 0,
+          "downlinkBitrateBps": 0,
+          "rttMs": 0,
+          "jitterMs": 0,
+          "lossRatio": 0,
+          "cpuPercent": 3,
+          "bytesSent": 0,
+          "bytesReceived": 0
+        }
+      ]
+    }
+  ],
+  "sfu": {
+    "pid": 0,
+    "samples": []
+  },
+  "notes": "Phase 7 runOnce trial 001; cappedPeer=p1; uplinkCap=1Mbps recorded without --tc-iface; shape on Linux/WSL with --tc-iface <iface> for real caps; app-layer uplink cap 1Mbps on p1 (2/2 senders @ 500000 bps each; macOS/no-tc single-peer equivalent)"
+}

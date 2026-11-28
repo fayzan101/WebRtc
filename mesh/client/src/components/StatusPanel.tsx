@@ -139,12 +139,12 @@ export function StatusPanel({ pcCount, remoteCount, stats }: Props) {
   const lossPct = (stats?.lossRatio ?? 0) * 100;
 
   return (
-    <section id="stats-card" className="glass-panel card-enter card-delay-2">
+    <section id="stats-card">
       <div className="panel-header">
-        <h2>Live stats</h2>
+        <h2>Bandwidth & QoS</h2>
         <span className="refresh-indicator" id="stats-refresh">
           <span className="pulse-dot" aria-hidden />
-          getStats · 2s
+          2s
         </span>
       </div>
 

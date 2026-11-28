@@ -64,6 +64,16 @@ export function parseArgs(argv) {
   if (!/^p\d+$/.test(cappedPeer)) {
     throw new Error(`--capped-peer must look like p1 (got ${cappedPeer})`);
   }
+  // Default: enable video for capped runs so 1/5 Mbps can stress mesh uplink.
+  const videoFlag = flags.video;
+  const video =
+    videoFlag === true || videoFlag === '1' || videoFlag === 'true'
+      ? 1
+      : videoFlag === false || videoFlag === '0' || videoFlag === 'false'
+        ? 0
+        : cap === 'uncapped'
+          ? 0
+          : 1;
 
   return {
     mode,
@@ -80,6 +90,7 @@ export function parseArgs(argv) {
     headless,
     tcIface,
     cappedPeer,
+    video,
     help: flags.help === true,
   };
 }
@@ -93,6 +104,7 @@ Options:
   --cap <cap>            uncapped|1Mbps|5Mbps (default uncapped)
   --tc-iface <iface>     Linux/WSL iface for scripts/tc-uplink.sh (optional)
   --capped-peer <id>     Peer id treated as capped (default p1)
+  --video | --video 0|1  Low-res video (default on for capped, off for uncapped)
   --out <dir>            Results root (default results/ or RESULTS_DIR)
   --interval <ms>        Stats sample interval (default 2000)
   --timeout <ms>         Join wait timeout (default 60000)
@@ -103,7 +115,8 @@ Options:
   --headed               Show browser windows (default headless)
   --help                 Show this help
 
-Note: --cap alone records the label; real shaping requires --tc-iface on Linux/WSL.
+Note: Without --tc-iface (e.g. macOS), capped runs apply an app-layer
+RTCRtpSender maxBitrate on --capped-peer (single-peer uplink limit).
 `;
 }
 

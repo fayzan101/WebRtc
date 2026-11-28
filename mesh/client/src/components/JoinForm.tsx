@@ -9,13 +9,12 @@ type Props = {
   onPeerId: (v: string) => void;
   onVideoEnabled: (v: boolean) => void;
   onJoin: () => void;
-  onLeave: () => void;
 };
 
 const STATUS_LABEL: Record<CallStatus, string> = {
-  idle: 'Idle',
+  idle: 'Ready',
   joining: 'Connecting',
-  connected: 'Live',
+  connected: 'In call',
   failed: 'Error',
 };
 
@@ -28,16 +27,23 @@ export function JoinForm({
   onPeerId,
   onVideoEnabled,
   onJoin,
-  onLeave,
 }: Props) {
   const busy = status === 'joining';
-  const inCall = status === 'connected' || status === 'joining';
-  const leaveActive = status !== 'idle';
 
   return (
-    <section id="session-card" className="glass-panel card-enter card-delay-1">
-      <div className="panel-header">
-        <h2>Session</h2>
+    <section id="session-card" className="lobby-card">
+      <div className="lobby-brand">
+        <div className="lobby-mark" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+        <h1>Mesh Call</h1>
+        <p className="lobby-sub">Full-mesh WebRTC group meeting</p>
+      </div>
+
+      <div className="panel-header lobby-status-row">
+        <span className="lobby-label">Join a room</span>
         <span
           id="call-status"
           className={`status-pill status-${status}`}
@@ -55,48 +61,38 @@ export function JoinForm({
 
       <div className="form-grid">
         <label className="field" htmlFor="room-id">
-          <span>Room ID</span>
+          <span>Room name</span>
           <div className="input-wrap">
-            <span className="input-icon" aria-hidden>
-              #
-            </span>
             <input
               id="room-id"
               value={roomId}
               onChange={(e) => onRoomId(e.target.value)}
-              disabled={inCall}
-              placeholder="project23"
+              placeholder="Enter room name"
               autoComplete="off"
             />
           </div>
-          <small className="helper">Shared room name for all mesh peers</small>
         </label>
 
         <label className="field" htmlFor="peer-id">
-          <span>Peer ID</span>
+          <span>Your name</span>
           <div className="input-wrap">
-            <span className="input-icon" aria-hidden>
-              @
-            </span>
             <input
               id="peer-id"
               value={peerId}
               onChange={(e) => onPeerId(e.target.value)}
-              disabled={inCall}
-              placeholder="p1"
+              placeholder="Enter your name"
               autoComplete="off"
             />
           </div>
-          <small className="helper">Unique per client (e.g. p1, p2, p3)</small>
         </label>
       </div>
 
       <div className="toggle-row">
         <div>
           <label htmlFor="video-toggle" className="toggle-label">
-            Enable low-res video (320×240)
+            Camera
           </label>
-          <small className="helper">Optional; audio-only by default</small>
+          <small className="helper">Optional · 320×240</small>
         </div>
         <button
           type="button"
@@ -111,26 +107,15 @@ export function JoinForm({
         </button>
       </div>
 
-      <div className="btn-row">
-        <button
-          type="button"
-          id="join-btn"
-          className="btn primary"
-          onClick={onJoin}
-          disabled={busy || status === 'connected'}
-        >
-          {busy ? 'Joining…' : 'Join room'}
-        </button>
-        <button
-          type="button"
-          id="leave-btn"
-          className={`btn leave ${leaveActive ? 'leave-active' : ''}`}
-          onClick={onLeave}
-          disabled={!leaveActive}
-        >
-          Leave
-        </button>
-      </div>
+      <button
+        type="button"
+        id="join-btn"
+        className="btn primary lobby-join"
+        onClick={onJoin}
+        disabled={busy || !roomId.trim() || !peerId.trim()}
+      >
+        {busy ? 'Joining…' : 'Join now'}
+      </button>
     </section>
   );
 }

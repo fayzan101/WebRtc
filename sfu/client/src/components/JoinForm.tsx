@@ -65,7 +65,7 @@ export function JoinForm({
               value={roomId}
               onChange={(e) => onRoomId(e.target.value)}
               disabled={inCall}
-              placeholder="project23"
+              placeholder="Enter room name"
               autoComplete="off"
             />
           </div>
@@ -83,7 +83,7 @@ export function JoinForm({
               value={peerId}
               onChange={(e) => onPeerId(e.target.value)}
               disabled={inCall}
-              placeholder="p1"
+              placeholder="Enter your name"
               autoComplete="off"
             />
           </div>

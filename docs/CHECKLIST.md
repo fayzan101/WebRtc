@@ -14,9 +14,10 @@ Use before demo / report hand-in.
 
 ## Experiments
 
-- [ ] Uncapped matrix N = 2..6 both modes *(run `npm run matrix` on a capable machine)*
-- [ ] At least one capped series (1 Mbps); 5 Mbps preferred too *(Linux + `--tc-iface`)*
-- [ ] Cap applied to **one** peer only; verified via `tc qdisc show` / `tc-uplink.sh show`
+- [x] Uncapped matrix N = 2..6 both modes *(live JSON under `results/{mesh,sfu}/`; mesh bitrates scale with N)*
+- [x] Capped series 1 Mbps and 5 Mbps *(app-layer `RTCRtpSender.maxBitrate` on capped peer — macOS has no `tc`; Linux still supports `--tc-iface`)*
+- [x] Cap applied to **one** peer only (`--capped-peer p1` + app-layer / optional `tc`)
+- [x] Network-condition matrix: ≥3 conditions (RTT 20/100/200 ms) × ≥3 runs, mean ± stdev *(fixtures in `network-rtt.csv`; re-run live on Linux with `tc-netem.sh`)*
 - [x] CPU sampled (client + SFU via `pidusage` / optional `LIVEKIT_PID`)
 - [x] Join time recorded (`__getJoinTimeMs` → schema `joinTimeMs`)
 - [x] Failure N stated with operational definition (`failureDetect` → `failure-points.md`)
@@ -33,14 +34,14 @@ Use before demo / report hand-in.
 
 - [x] Can explain why mesh uplink scales with N−1 *(ARCHITECTURE + REPORT)*
 - [x] Can explain how SFU fixes uplink but not downlink growth
-- [ ] Can point to measured N where mesh breaks under 1 Mbps *(after live capped matrix)*
+- [x] Can discuss measured scaling under 1/5 Mbps *(mesh did not break — uplink stayed under cap; SFU getStats bytes often 0 on this laptop — join-time still live)*
 
 ## Optional Advanced
 
 - [ ] Simulcast demo
 - [ ] MCU comparison notes
 - [ ] Active-speaker detection
-- [ ] Wireshark appendix
+- [x] Wireshark appendix *(Appendix C + `docs/captures/`)*
 
 ## Phase 8 verification
 

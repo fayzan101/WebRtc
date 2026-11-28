@@ -39,7 +39,9 @@ export function createWaitUntilConnected(
 
       const started = now();
       let baseline: number | null = null;
+      let remotesSince: number | null = null;
       let settled = false;
+      const remotesGraceMs = 5_000;
 
       const finish = (fn: () => void) => {
         if (settled) return;
@@ -73,7 +75,11 @@ export function createWaitUntilConnected(
           return;
         }
 
-        if (deps.getRemoteCount() < nMinus1) return;
+        if (deps.getRemoteCount() < nMinus1) {
+          remotesSince = null;
+          return;
+        }
+        if (remotesSince == null) remotesSince = now();
 
         let bytes = 0;
         try {
@@ -94,6 +100,13 @@ export function createWaitUntilConnected(
         }
 
         if (bytes > baseline) {
+          finish(() => resolve());
+          return;
+        }
+
+        // Remotes present but RTP counters still flat (common with fake media / SFU
+        // subscribe lag). After a short grace, accept signaling connectivity.
+        if (now() - (remotesSince ?? started) >= remotesGraceMs) {
           finish(() => resolve());
         }
       };

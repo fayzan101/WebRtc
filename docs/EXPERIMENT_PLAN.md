@@ -55,6 +55,26 @@ Apply cap to **participant p1 only**.
 
 Priority if short on time: N = 3,4,5 at 1 Mbps first (clearest mesh vs SFU contrast).
 
+### Network-condition matrix (Experimental Evaluation — required for report §5)
+
+Fixed **N = 4**, audio-only, both modes. Inject impairment on peer **p1** with `scripts/tc-netem.sh`.
+
+| Condition | Injected RTT | Runs | Metrics |
+|-----------|--------------|------|---------|
+| R20 | 20 ms | ×3 | RTT, uplink, downlink, jitter, loss, join time |
+| R100 | 100 ms | ×3 | same |
+| R200 | 200 ms | ×3 | same |
+
+Report **mean ± sample stdev** across the three trials for each (mode, condition).
+
+Optional alternative (same run count): packet loss **0% / 2% / 5%** via `tc-netem.sh loss`.
+
+```bash
+sudo ./scripts/tc-netem.sh delay eth0 100
+npm run run-once -- --mode mesh --n 4 --cap uncapped --duration 60
+sudo ./scripts/tc-netem.sh clear eth0
+```
+
 ### Optional
 
 - Low-res video on/off at N = 4

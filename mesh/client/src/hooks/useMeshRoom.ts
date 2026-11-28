@@ -38,8 +38,8 @@ export function useMeshRoom(): UseMeshRoomResult {
 
   const [status, setStatus] = useState<CallStatus>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [roomId, setRoomId] = useState(query.roomId || 'project23');
-  const [peerId, setPeerId] = useState(query.peerId || 'p1');
+  const [roomId, setRoomId] = useState(query.roomId || '');
+  const [peerId, setPeerId] = useState(query.peerId || '');
   const [videoEnabled, setVideoEnabledState] = useState(query.video);
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remotes, setRemotes] = useState<RemoteMedia[]>([]);
@@ -126,6 +126,11 @@ export function useMeshRoom(): UseMeshRoomResult {
       joinStartRef.current = performance.now();
 
       const wantVideo = videoEnabled;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          'Camera/mic blocked: open via https:// (LAN) or http://localhost. Plain http://IP is not allowed by browsers.',
+        );
+      }
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
         video: wantVideo
@@ -287,6 +292,7 @@ export function useMeshRoom(): UseMeshRoomResult {
       getJoinTimeMs: () => joinTimeMsRef.current,
       waitUntilConnected,
       leave,
+      getPeerConnections: () => engineRef.current?.getPeerConnections() ?? [],
     });
     return () => uninstallAutomationApi();
   }, [leave]);

@@ -12,11 +12,18 @@ import { closeParticipants, launchParticipants } from './launchParticipants.js';
 import { collectStats } from './collectStats.js';
 import { createCpuSampler, resolveSfuPid } from './cpuSampler.js';
 import { applyCapIfNeeded, clearCapIfNeeded } from './tcUplink.js';
+import { applyPeerUplinkCapIfNeeded } from './peerBitrateCap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
 
 dotenv.config({ path: path.join(repoRoot, '.env') });
+
+/** Resolve outDir relative to repo root (not automation cwd). */
+export function resolveOutDir(outDir) {
+  if (!outDir) return path.join(repoRoot, 'results');
+  return path.isAbsolute(outDir) ? outDir : path.resolve(repoRoot, outDir);
+}
 
 /**
  * Core single-run orchestration (injectable for tests).
@@ -35,6 +42,7 @@ export async function executeRun(options, deps = {}) {
     now = () => Date.now(),
     applyCap = applyCapIfNeeded,
     clearCap = clearCapIfNeeded,
+    applyPeerCap = applyPeerUplinkCapIfNeeded,
   } = deps;
 
   const baseUrl = options.baseUrl ?? defaultBaseUrl(options.mode);
@@ -43,7 +51,8 @@ export async function executeRun(options, deps = {}) {
   const sfuPid = resolveSfuPid(process.env);
   const sampler = createSampler({ extraPids: sfuPid > 0 ? [sfuPid] : [] });
 
-  const modeDir = path.join(options.outDir, options.mode);
+  const outDir = resolveOutDir(options.outDir);
+  const modeDir = path.join(outDir, options.mode);
   mkdirSync(modeDir, { recursive: true });
 
   const trialNum =
@@ -54,7 +63,7 @@ export async function executeRun(options, deps = {}) {
     throw new Error(`Invalid trial: ${options.trial ?? trialNum}`);
   }
   const trial = formatTrial(trialNum);
-  const outPath = resolveRunPath(options.outDir, options.mode, {
+  const outPath = resolveRunPath(outDir, options.mode, {
     n: options.n,
     cap: options.cap,
     trial,
@@ -82,8 +91,18 @@ export async function executeRun(options, deps = {}) {
       joinTimeoutMs: options.joinTimeoutMs,
       headless: options.headless,
       audioFile: options.audioFile,
+      video: options.video ? 1 : 0,
     });
     browsers = launched.browsers;
+
+    if (options.cap !== 'uncapped') {
+      const peerCap = await applyPeerCap({
+        pages: launched.pages,
+        cappedPeerId,
+        cap: options.cap,
+      });
+      if (peerCap.note) noteParts.push(peerCap.note);
+    }
 
     const collected = await collect({
       pages: launched.pages,

@@ -103,6 +103,11 @@ assertContains(path.join('docs', 'REPORT.md'), [
   'npm run matrix',
   'npm run summarize',
   'tc-uplink.sh',
+  'Experimental Evaluation',
+  'mean ±',
+  '20 ms',
+  '100 ms',
+  '200 ms',
 ]);
 
 // 4) README runbook has exact commands

@@ -10,6 +10,7 @@ import { SfuRoomSession } from '../lib/sfuRoom';
 import {
   collectLiveKitStats,
   countLiveKitPcs,
+  getLiveKitPeerConnections,
   emptySnapshot,
   sampleFromSnapshots,
   type StatsSnapshot,
@@ -22,8 +23,8 @@ export function useSfuRoom() {
 
   const [status, setStatus] = useState<CallStatus>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [roomId, setRoomId] = useState(query.roomId || 'project23');
-  const [peerId, setPeerId] = useState(query.peerId || 'p1');
+  const [roomId, setRoomId] = useState(query.roomId || '');
+  const [peerId, setPeerId] = useState(query.peerId || '');
   const [videoEnabled, setVideoEnabledState] = useState(query.video);
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remotes, setRemotes] = useState<RemoteMedia[]>([]);
@@ -217,6 +218,8 @@ export function useSfuRoom() {
       getJoinTimeMs: () => joinTimeMsRef.current,
       waitUntilConnected,
       leave,
+      getPeerConnections: () =>
+        sessionRef.current ? getLiveKitPeerConnections(sessionRef.current.room) : [],
     });
     return () => uninstallAutomationApi();
   }, [leave]);

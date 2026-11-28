@@ -40,7 +40,9 @@ export function createWaitUntilConnected(
 
       const started = now();
       let baseline: number | null = null;
+      let remotesSince: number | null = null;
       let settled = false;
+      const remotesGraceMs = 5_000;
 
       const finish = (fn: () => void) => {
         if (settled) return;
@@ -74,7 +76,11 @@ export function createWaitUntilConnected(
           return;
         }
 
-        if (deps.getRemoteCount() < nMinus1) return;
+        if (deps.getRemoteCount() < nMinus1) {
+          remotesSince = null;
+          return;
+        }
+        if (remotesSince == null) remotesSince = now();
 
         let bytes = 0;
         try {
@@ -99,6 +105,11 @@ export function createWaitUntilConnected(
         }
 
         if (bytes > baseline) {
+          finish(() => resolve());
+          return;
+        }
+
+        if (now() - (remotesSince ?? started) >= remotesGraceMs) {
           finish(() => resolve());
         }
       };

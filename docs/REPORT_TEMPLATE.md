@@ -67,12 +67,19 @@ Briefly explain:
 
 ---
 
-## 5. Experimental Method
+## 5. Experimental Evaluation
 
-- Matrix: N = 2..6; modes; caps 1 Mbps and 5 Mbps on one client
-- Duration, sample interval, repeats
-- Failure criteria
-- How `tc` was applied (interface, direction)
+### 5.1 Method
+
+- Fixed N = 4; modes mesh/sfu; **≥3 network conditions** (e.g. RTT 20 / 100 / 200 ms, or loss 0 / 2 / 5 %)
+- **≥3 runs** per condition; report **mean ± stdev** (or range) for each key metric
+- Key metrics: measured RTT, uplink/downlink bitrate, jitter, loss, join time
+- Complementary scaling matrix: N = 2..6; caps 1 Mbps / 5 Mbps (`tc-uplink.sh`)
+- How `tc-netem.sh` / `tc-uplink.sh` was applied (interface, direction)
+
+### 5.2 Network-condition table (mean ± stdev)
+
+[Table: mode × injected RTT/loss × metrics with mean ± stdev from ≥3 trials]
 
 ---
 

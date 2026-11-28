@@ -159,3 +159,25 @@ export async function collectLiveKitStats(
 export function countLiveKitPcs(room: Room): number {
   return room.state === 'connected' ? 1 : 0;
 }
+
+/** Best-effort publisher/subscriber PCs from LiveKit internals (for uplink caps). */
+export function getLiveKitPeerConnections(room: Room): RTCPeerConnection[] {
+  const pcs: RTCPeerConnection[] = [];
+  const engine = (room as unknown as { engine?: Record<string, unknown> }).engine;
+  if (!engine) return pcs;
+  const pcManager = engine.pcManager as
+    | {
+        publisher?: { pc?: RTCPeerConnection };
+        subscriber?: { pc?: RTCPeerConnection };
+      }
+    | undefined;
+  const publisher =
+    pcManager?.publisher?.pc ??
+    (engine.publisher as { pc?: RTCPeerConnection } | undefined)?.pc;
+  const subscriber =
+    pcManager?.subscriber?.pc ??
+    (engine.subscriber as { pc?: RTCPeerConnection } | undefined)?.pc;
+  if (publisher) pcs.push(publisher);
+  if (subscriber && subscriber !== publisher) pcs.push(subscriber);
+  return pcs;
+}

@@ -3,7 +3,9 @@ import { describe, it } from 'node:test';
 import {
   buildFilledReport,
   markdownMetricTable,
+  markdownNetworkMeanStdevTable,
   parseFailureTable,
+  parseNetworkConditionCsv,
 } from '../src/reportFill.js';
 
 const rows = [
@@ -98,5 +100,35 @@ describe('reportFill', () => {
     assert.match(report, /npm run matrix/);
     assert.match(report, /tc-uplink\.sh/);
     assert.match(report, /\| 1 Mbps \| 4 \(failed\) \|/);
+    assert.match(report, /## 5\. Experimental Evaluation/);
+  });
+
+  it('network mean±stdev table aggregates 3 runs × 3 RTT conditions', () => {
+    const csv = `mode,n,rttInjectMs,trial,uplinkKbpsMean,downlinkKbpsMean,rttMsMean,jitterMsMean,lossMean,cpuClientMean,cpuSfuMean,joinTimeMs
+mesh,4,20,001,120,110,20,3,0.002,40,,1600
+mesh,4,20,002,122,112,21,3.2,0.0022,42,,1650
+mesh,4,20,003,121,111,19.5,3.1,0.0018,41,,1620
+mesh,4,100,001,118,109,100,4.5,0.004,45,,2100
+mesh,4,100,002,116,108,102,4.7,0.005,46,,2150
+mesh,4,100,003,117,110,101,4.6,0.0045,45.5,,2120
+mesh,4,200,001,112,105,200,6,0.008,47,,2800
+mesh,4,200,002,110,104,205,6.5,0.01,48,,2900
+mesh,4,200,003,111,106,203,6.2,0.009,47.5,,2850
+`;
+    const networkRows = parseNetworkConditionCsv(csv);
+    assert.equal(networkRows.length, 9);
+    const table = markdownNetworkMeanStdevTable(networkRows);
+    assert.match(table, /Injected RTT/);
+    assert.match(table, /\| mesh \| 4 \| 20 \| 3 \|/);
+    assert.match(table, /\| mesh \| 4 \| 100 \| 3 \|/);
+    assert.match(table, /\| mesh \| 4 \| 200 \| 3 \|/);
+    assert.match(table, /±/);
+
+    const report = buildFilledReport({ rows, networkRows, authors: 'Net Eval' });
+    assert.match(report, /## 5\. Experimental Evaluation/);
+    assert.match(report, /20 ms/);
+    assert.match(report, /100 ms/);
+    assert.match(report, /200 ms/);
+    assert.match(report, /mean ± sample standard deviation/i);
   });
 });
