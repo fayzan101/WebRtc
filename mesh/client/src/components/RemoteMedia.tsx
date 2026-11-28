@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { shouldMuteLocalPlayback } from '../lib/mediaConstraints';
 import { peerGradient } from '../lib/peerStyle';
 import type { RemoteMedia as RemoteMediaType } from '../lib/types';
 
@@ -154,7 +155,7 @@ export function RemoteMedia({
             label={`${localPeerId} (You)`}
             peerKey={localPeerId}
             stream={localStream}
-            muted
+            muted={shouldMuteLocalPlayback(true)}
             mirror={videoEnabled}
             isLocal
             showMicMuted={micMuted}

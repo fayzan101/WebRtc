@@ -18,6 +18,31 @@ const STATUS_LABEL: Record<CallStatus, string> = {
   failed: 'Error',
 };
 
+function BrandMark() {
+  return (
+    <svg className="lobby-mark-svg" viewBox="0 0 64 64" width="56" height="56" aria-hidden>
+      <defs>
+        <linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#7d9b8a" />
+          <stop offset="100%" stopColor="#c4a574" />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="14" r="5.5" fill="url(#mark-g)" />
+      <circle cx="14" cy="42" r="5.5" fill="url(#mark-g)" opacity="0.85" />
+      <circle cx="50" cy="42" r="5.5" fill="url(#mark-g)" opacity="0.85" />
+      <circle cx="32" cy="50" r="4" fill="url(#mark-g)" opacity="0.55" />
+      <path
+        d="M32 19.5 L14.8 37.2 M32 19.5 L49.2 37.2 M16.5 42.5 H47.5 M28.5 47.5 L18 43.5 M35.5 47.5 L46 43.5"
+        fill="none"
+        stroke="url(#mark-g)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </svg>
+  );
+}
+
 export function JoinForm({
   roomId,
   peerId,
@@ -33,13 +58,10 @@ export function JoinForm({
   return (
     <section id="session-card" className="lobby-card">
       <div className="lobby-brand">
-        <div className="lobby-mark" aria-hidden>
-          <span />
-          <span />
-          <span />
-        </div>
+        <BrandMark />
+        <p className="lobby-eyebrow">Project 23</p>
         <h1>Mesh Call</h1>
-        <p className="lobby-sub">Full-mesh WebRTC group meeting</p>
+        <p className="lobby-sub">Peer-to-peer group meetings, measured</p>
       </div>
 
       <div className="panel-header lobby-status-row">
@@ -114,7 +136,7 @@ export function JoinForm({
         onClick={onJoin}
         disabled={busy || !roomId.trim() || !peerId.trim()}
       >
-        {busy ? 'Joining…' : 'Join now'}
+        {busy ? 'Joining…' : 'Join meeting'}
       </button>
     </section>
   );

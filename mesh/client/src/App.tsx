@@ -80,6 +80,7 @@ export default function App() {
         <div className="meet-top-left">
           <span className="meet-brand">Mesh Call</span>
           <span className="meet-chip">N−1 mesh</span>
+          <span className="meet-room-label">{room.roomId}</span>
         </div>
         <div className="meet-top-right">
           <span

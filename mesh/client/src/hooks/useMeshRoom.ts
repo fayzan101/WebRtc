@@ -5,6 +5,7 @@ import {
   shouldAutojoin,
   uninstallAutomationApi,
 } from '../lib/automation';
+import { buildMediaConstraints } from '../lib/mediaConstraints';
 import { iceServersFromSearch, MeshEngine, readQueryDefaults } from '../lib/mesh';
 import { MeshSignaling } from '../lib/signaling';
 import {
@@ -131,12 +132,9 @@ export function useMeshRoom(): UseMeshRoomResult {
           'Camera/mic blocked: open via https:// (LAN) or http://localhost. Plain http://IP is not allowed by browsers.',
         );
       }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video: wantVideo
-          ? { width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 } }
-          : false,
-      });
+      const stream = await navigator.mediaDevices.getUserMedia(
+        buildMediaConstraints(wantVideo),
+      );
       streamRef.current = stream;
       setLocalStream(stream);
 

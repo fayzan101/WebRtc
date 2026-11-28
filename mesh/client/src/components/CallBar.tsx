@@ -92,47 +92,50 @@ export function CallBar({
         </span>
       </div>
 
-      <div className="call-bar-actions" role="toolbar" aria-label="Call controls">
-        <button
-          type="button"
-          className={`call-ctrl ${micMuted ? 'is-off' : ''}`}
-          aria-pressed={micMuted}
-          aria-label={micMuted ? 'Unmute microphone' : 'Mute microphone'}
-          onClick={onToggleMic}
-        >
-          <IconMic muted={micMuted} />
-        </button>
-        <button
-          type="button"
-          id="call-video-toggle"
-          className={`call-ctrl ${!videoEnabled ? 'is-off' : ''}`}
-          role="switch"
-          aria-checked={videoEnabled}
-          aria-label="Toggle camera"
-          onClick={onToggleVideo}
-        >
-          <IconCam off={!videoEnabled} />
-        </button>
-        <button
-          type="button"
-          id="insights-toggle"
-          className={`call-ctrl ${insightsOpen ? 'is-active' : ''}`}
-          aria-pressed={insightsOpen}
-          aria-label="Show mesh metrics"
-          onClick={onToggleInsights}
-        >
-          <IconChart active={insightsOpen} />
-        </button>
-        <button
-          type="button"
-          id="leave-btn"
-          className="call-ctrl call-leave"
-          aria-label="Leave call"
-          onClick={onLeave}
-        >
-          <IconLeave />
-          <span>Leave</span>
-        </button>
+      <div className="call-dock">
+        <div className="call-bar-actions" role="toolbar" aria-label="Call controls">
+          <button
+            type="button"
+            className={`call-ctrl ${micMuted ? 'is-off' : ''}`}
+            aria-pressed={micMuted}
+            aria-label={micMuted ? 'Unmute microphone' : 'Mute microphone'}
+            onClick={onToggleMic}
+          >
+            <IconMic muted={micMuted} />
+          </button>
+          <button
+            type="button"
+            id="call-video-toggle"
+            className={`call-ctrl ${!videoEnabled ? 'is-off' : ''}`}
+            role="switch"
+            aria-checked={videoEnabled}
+            aria-label="Toggle camera"
+            onClick={onToggleVideo}
+          >
+            <IconCam off={!videoEnabled} />
+          </button>
+          <button
+            type="button"
+            id="insights-toggle"
+            className={`call-ctrl ${insightsOpen ? 'is-active' : ''}`}
+            aria-pressed={insightsOpen}
+            aria-label="Show mesh metrics"
+            onClick={onToggleInsights}
+          >
+            <IconChart active={insightsOpen} />
+          </button>
+          <span className="call-dock-divider" aria-hidden />
+          <button
+            type="button"
+            id="leave-btn"
+            className="call-ctrl call-leave"
+            aria-label="Leave call"
+            onClick={onLeave}
+          >
+            <IconLeave />
+            <span>Leave</span>
+          </button>
+        </div>
       </div>
 
       <div className="call-bar-spacer" aria-hidden />

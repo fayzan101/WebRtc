@@ -10,8 +10,8 @@ export function peerHue(peerId: string): number {
 
 export function peerGradient(peerId: string): string {
   const h = peerHue(peerId);
-  return `radial-gradient(ellipse 80% 70% at 50% 35%, hsla(${h}, 55%, 42%, 0.55), transparent 65%),
-    linear-gradient(160deg, hsl(${h}, 35%, 18%), #0c121a 70%)`;
+  return `radial-gradient(ellipse 75% 65% at 50% 32%, hsla(${h}, 42%, 46%, 0.42), transparent 68%),
+    linear-gradient(165deg, hsl(${h}, 28%, 16%) 0%, #0b0d11 72%)`;
 }
 
 export function formatBytes(bytes: number): string {
